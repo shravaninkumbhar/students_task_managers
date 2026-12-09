@@ -14,13 +14,13 @@
                 <label class="form-label">Student</label>
 
                 <select name="student_id" class="form-control" required>
-                    <option value="">Select Student</option>
+    <option value="">Select Student</option>
 
-                    {% for student in students %}
-                    <option value="{{ student.student_id }}">
-                        {{ student.first_name }} {{ student.last_name }}
-                    </option>
-                    {% endfor %}
+    {% for student in students %}
+    <option value="{{ student.student_id }}">
+        {{ student.display_student_id }} - {{ student.first_name }} {{ student.last_name }}
+    </option>
+    {% endfor %}
 
                 </select>
             </div>

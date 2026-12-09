@@ -1,3 +1,4 @@
+
 {% extends 'layout.html' %}
 
 {% block content %}
@@ -12,7 +13,6 @@
     <thead class="table-dark">
 
         <tr>
-
             <th>Student ID</th>
             <th>Student Name</th>
             <th>Course</th>
@@ -20,7 +20,6 @@
             <th>Total Marks</th>
             <th>Average Marks</th>
             <th>Submitted Tasks</th>
-
         </tr>
 
     </thead>
@@ -31,7 +30,7 @@
 
         <tr>
 
-            <td>{{ record.student_id }}</td>
+            <td>{{ record.display_student_id }}</td>
 
             <td>
                 {{ record.first_name }}
@@ -43,23 +42,19 @@
             <td>{{ record.total_tasks }}</td>
 
             <td>
-
                 {% if record.total_marks %}
                     {{ record.total_marks }}
                 {% else %}
                     0
                 {% endif %}
-
             </td>
 
             <td>
-
                 {% if record.average_marks %}
                     {{ "%.2f"|format(record.average_marks) }}
                 {% else %}
                     0
                 {% endif %}
-
             </td>
 
             <td>{{ record.submitted_tasks }}</td>
@@ -74,17 +69,12 @@
 
 {% endblock %}
 
-
 {% block scripts %}
 
 <script>
-
     $(document).ready(function () {
-
         $('#performance_table').DataTable();
-
     });
-
 </script>
 
 {% endblock %}
